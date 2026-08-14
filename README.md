@@ -1,9 +1,10 @@
 # Sai Capstone Project
 
-Two independent modules, each with its own module-level README:
+Three independent modules, each with its own module-level README:
 
 - [`/data_pipeline`](data_pipeline/) — web-scraping ETL pipeline (see below)
 - [`/analytics`](analytics/README.md) — Titanic profiling, EDA, and predictive-modeling pipeline
+- [`/support_assistant`](support_assistant/README.md) — LangGraph RAG support assistant over Zepto's policy corpus, served via FastAPI
 
 ## Books to Scrape — Data Pipeline
 
