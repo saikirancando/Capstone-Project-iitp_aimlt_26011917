@@ -243,15 +243,32 @@ curl -X POST http://localhost:7860/ask -H "Content-Type: application/json" \
 The `RUN python vectorstore.py` build step downloads the embedding model
 and builds the Chroma index once, at image-build time, so the container
 needs no network access at all at runtime with `MOCK_LLM` left at its
-default. **Honesty note:** Docker isn't available in the sandboxed
-environment this module was built in, so this Dockerfile could not be
-build/run-verified in that environment itself. It mirrors, line for line,
-the `pip install -r requirements.txt` + `uvicorn main:app --host 0.0.0.0
---port 7860` flow that *was* verified locally via `uvicorn` (see the
-example calls above) — same `requirements.txt`, same entrypoint command,
-same working directory layout — so it should build and run correctly
-wherever Docker is available, but please build/run it yourself to confirm
-before relying on it.
+default.
+
+**Verified**: `docker build` and `docker run` were both actually executed
+(Docker Desktop 4.86.0, arm64/Apple Silicon) against this exact
+Dockerfile. Build log confirmed the corpus is embedded during the image
+build itself (`Collection 'zepto_policies' now has 8 chunks`, with the
+same correct top-retrieved docs as the local run). Container logs after
+`docker run`:
+
+```
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
+```
+
+Both example calls, re-run against the running container on
+`localhost:7860` (`MOCK_LLM` left at its default), returned identical
+output to the local `uvicorn` run above:
+
+```json
+{"answer":"Based on the retrieved context: Zepto delivers grocery and household essentials to serviceable pin codes within 10 to 30 minutes of order confirmation, depending on the customer's delivery zone and current order volume. Standard del","sources":["doc_01","doc_05","doc_02"],"confidence":1.0}
+```
+```json
+{"answer":"I can only answer questions about Zepto policies right now.","sources":[],"confidence":1.0}
+```
 
 No Hugging Face Spaces deployment was attempted (optional, ungraded
 stretch) — no live Space URL to report.
