@@ -1,0 +1,31 @@
+category_name_sql,rating_sql,price_gbp_sql,title_sql,category_name_pandas,rating_pandas,price_gbp_pandas,title_pandas,match
+Fiction,5,11.21,Dear Mr. Knightley,Fiction,5,11.21,Dear Mr. Knightley,True
+Fiction,5,12.34,The Silent Wife,Fiction,5,12.34,The Silent Wife,True
+Fiction,5,17.27,Thirst,Fiction,5,17.27,Thirst,True
+Fiction,5,26.58,Atlas Shrugged,Fiction,5,26.58,Atlas Shrugged,True
+Fiction,5,27.88,The Time Keeper,Fiction,5,27.88,The Time Keeper,True
+Fiction,5,34.22,Siddhartha,Fiction,5,34.22,Siddhartha,True
+Fiction,5,39.07,Bright Lines,Fiction,5,39.07,Bright Lines,True
+Fiction,5,41.0,Inferno (Robert Langdon #4),Fiction,5,41.0,Inferno (Robert Langdon #4),True
+Fiction,5,46.29,The Silent Sister (Riley MacPherson #1),Fiction,5,46.29,The Silent Sister (Riley MacPherson #1),True
+Fiction,5,47.61,Private Paris (Private #10),Fiction,5,47.61,Private Paris (Private #10),True
+Mystery,5,12.29,The Girl You Lost,Mystery,5,12.29,The Girl You Lost,True
+Mystery,5,23.05,The Silkworm (Cormoran Strike #2),Mystery,5,23.05,The Silkworm (Cormoran Strike #2),True
+Mystery,5,25.37,What Happened on Beale Street (Secrets of the South Mysteries #2),Mystery,5,25.37,What Happened on Beale Street (Secrets of the South Mysteries #2),True
+Mystery,5,48.35,A Time of Torment (Charlie Parker #14),Mystery,5,48.35,A Time of Torment (Charlie Parker #14),True
+Mystery,5,52.3,The Bachelor Girl's Guide to Murder (Herringford and Watts Mysteries #1),Mystery,5,52.3,The Bachelor Girl's Guide to Murder (Herringford and Watts Mysteries #1),True
+Mystery,4,20.89,Delivering the Truth (Quaker Midwife Mystery #1),Mystery,4,20.89,Delivering the Truth (Quaker Midwife Mystery #1),True
+Mystery,4,24.8,The Mysterious Affair at Styles (Hercule Poirot #1),Mystery,4,24.8,The Mysterious Affair at Styles (Hercule Poirot #1),True
+Mystery,4,44.1,The Murder of Roger Ackroyd (Hercule Poirot #4),Mystery,4,44.1,The Murder of Roger Ackroyd (Hercule Poirot #4),True
+Mystery,4,47.82,Sharp Objects,Mystery,4,47.82,Sharp Objects,True
+Mystery,4,54.36,Murder at the 42nd Street Library (Raymond Ambler #1),Mystery,4,54.36,Murder at the 42nd Street Library (Raymond Ambler #1),True
+Sequential Art,5,11.64,"Fruits Basket, Vol. 2 (Fruits Basket #2)",Sequential Art,5,11.64,"Fruits Basket, Vol. 2 (Fruits Basket #2)",True
+Sequential Art,5,11.89,Superman Vol. 1: Before Truth (Superman by Gene Luen Yang #1),Sequential Art,5,11.89,Superman Vol. 1: Before Truth (Superman by Gene Luen Yang #1),True
+Sequential Art,5,13.61,"Princess Jellyfish 2-in-1 Omnibus, Vol. 01 (Princess Jellyfish 2-in-1 Omnibus #1)",Sequential Art,5,13.61,"Princess Jellyfish 2-in-1 Omnibus, Vol. 01 (Princess Jellyfish 2-in-1 Omnibus #1)",True
+Sequential Art,5,14.1,Roller Girl,Sequential Art,5,14.1,Roller Girl,True
+Sequential Art,5,15.38,Batman: The Dark Knight Returns (Batman),Sequential Art,5,15.38,Batman: The Dark Knight Returns (Batman),True
+Sequential Art,5,21.57,"Saga, Volume 3 (Saga (Collected Editions) #3)",Sequential Art,5,21.57,"Saga, Volume 3 (Saga (Collected Editions) #3)",True
+Sequential Art,5,34.65,"Bleach, Vol. 1: Strawberry and the Soul Reapers (Bleach #1)",Sequential Art,5,34.65,"Bleach, Vol. 1: Strawberry and the Soul Reapers (Bleach #1)",True
+Sequential Art,5,40.28,"Fruits Basket, Vol. 1 (Fruits Basket #1)",Sequential Art,5,40.28,"Fruits Basket, Vol. 1 (Fruits Basket #1)",True
+Sequential Art,5,46.96,"Rat Queens, Vol. 1: Sass & Sorcery (Rat Queens (Collected Editions) #1-5)",Sequential Art,5,46.96,"Rat Queens, Vol. 1: Sass & Sorcery (Rat Queens (Collected Editions) #1-5)",True
+Sequential Art,5,52.29,Scott Pilgrim's Precious Little Life (Scott Pilgrim #1),Sequential Art,5,52.29,Scott Pilgrim's Precious Little Life (Scott Pilgrim #1),True
