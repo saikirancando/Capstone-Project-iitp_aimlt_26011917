@@ -1,0 +1,176 @@
+
+================================================================================
+TASK 1: Load + profile
+================================================================================
+--- df.info() ---
+<class 'pandas.DataFrame'>
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 15 columns):
+ #   Column       Non-Null Count  Dtype   
+---  ------       --------------  -----   
+ 0   survived     891 non-null    int64   
+ 1   pclass       891 non-null    int64   
+ 2   sex          891 non-null    str     
+ 3   age          714 non-null    float64 
+ 4   sibsp        891 non-null    int64   
+ 5   parch        891 non-null    int64   
+ 6   fare         891 non-null    float64 
+ 7   embarked     889 non-null    str     
+ 8   class        891 non-null    category
+ 9   who          891 non-null    str     
+ 10  adult_male   891 non-null    bool    
+ 11  deck         203 non-null    category
+ 12  embark_town  889 non-null    str     
+ 13  alive        891 non-null    str     
+ 14  alone        891 non-null    bool    
+dtypes: bool(2), category(2), float64(2), int64(4), str(5)
+memory usage: 80.7 KB
+
+--- df.describe() ---
+          survived      pclass   sex         age       sibsp       parch        fare embarked  class  who adult_male  \
+count   891.000000  891.000000   891  714.000000  891.000000  891.000000  891.000000      889    891  891        891   
+unique         NaN         NaN     2         NaN         NaN         NaN         NaN        3      3    3          2   
+top            NaN         NaN  male         NaN         NaN         NaN         NaN        S  Third  man       True   
+freq           NaN         NaN   577         NaN         NaN         NaN         NaN      644    491  537        537   
+mean      0.383838    2.308642   NaN   29.699118    0.523008    0.381594   32.204208      NaN    NaN  NaN        NaN   
+std       0.486592    0.836071   NaN   14.526497    1.102743    0.806057   49.693429      NaN    NaN  NaN        NaN   
+min       0.000000    1.000000   NaN    0.420000    0.000000    0.000000    0.000000      NaN    NaN  NaN        NaN   
+25%       0.000000    2.000000   NaN   20.125000    0.000000    0.000000    7.910400      NaN    NaN  NaN        NaN   
+50%       0.000000    3.000000   NaN   28.000000    0.000000    0.000000   14.454200      NaN    NaN  NaN        NaN   
+75%       1.000000    3.000000   NaN   38.000000    1.000000    0.000000   31.000000      NaN    NaN  NaN        NaN   
+max       1.000000    3.000000   NaN   80.000000    8.000000    6.000000  512.329200      NaN    NaN  NaN        NaN   
+
+       deck  embark_town alive alone  
+count   203          889   891   891  
+unique    7            3     2     2  
+top       C  Southampton    no  True  
+freq     59          644   549   537  
+mean    NaN          NaN   NaN   NaN  
+std     NaN          NaN   NaN   NaN  
+min     NaN          NaN   NaN   NaN  
+25%     NaN          NaN   NaN   NaN  
+50%     NaN          NaN   NaN   NaN  
+75%     NaN          NaN   NaN   NaN  
+max     NaN          NaN   NaN   NaN  
+
+--- df.shape ---
+(891, 15)
+
+Saved raw offline fallback -> /Users/sky/Desktop/Module 3/Sai_Project/analytics/titanic.csv
+
+Missing value % per column (affected columns only):
+deck           77.22
+age            19.87
+embarked        0.22
+embark_town     0.22
+dtype: float64
+
+================================================================================
+TASK 2: Missing-value handling
+================================================================================
+deck: 77.22% missing (>30%) -> DROP COLUMN.
+  Justification: at ~77% missing, imputing would fabricate the vast
+  majority of the column's values rather than estimate a minority of
+  them; the little real signal deck carries (cabin location/tier) is
+  already proxied by pclass and fare, so dropping loses little.
+
+age: 19.87% missing (5-30% band) -> IMPUTE with median (28.0).
+  Justification: age is mildly right-skewed (a few elderly passengers
+  pull the mean up), so the median is a more robust central estimate
+  than the mean for filling the gaps.
+
+embarked: 0.22% missing (<5%) -> DROP ROWS.
+embark_town: 0.22% missing (<5%) -> DROP ROWS.
+  Justification: only 2 of 891 rows (same 2 rows for both columns) -
+  dropping them is well under the 5% threshold and has negligible
+  effect on the dataset, versus guessing an embarkation port.
+
+Rows before cleaning: 891, after cleaning: 889
+Remaining missing values (should be none):
+ Series([], dtype: int64)
+
+Dropped redundant/duplicate-encoding columns: class, who, alive, embark_town
+Cleaned columns: ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'adult_male', 'alone']
+Cleaned shape: (889, 10)
+
+================================================================================
+TASK 3: Univariate analysis (age, fare)
+================================================================================
+Saved chart -> charts/01_univariate_age_fare.png
+
+age IQR outliers: 65 (bounds: [2.50, 54.50])
+fare IQR outliers: 114 (bounds: [-26.76, 65.66])
+
+fare mean=32.10, median=14.45, mode=8.05
+fare distribution is right-skewed (mean > median > mode)
+
+================================================================================
+TASK 4: Bivariate analysis
+================================================================================
+(a) Survival rate by sex:
+    male: 0.189
+    female: 0.740
+
+(b) Survival rate by pclass:
+    class 1: 0.626
+    class 2: 0.473
+    class 3: 0.242
+
+(c) Survival rate by sex & pclass (combined boolean mask):
+    ('male', np.int64(1)): 0.369
+    ('male', np.int64(2)): 0.157
+    ('male', np.int64(3)): 0.135
+    ('female', np.int64(1)): 0.967
+    ('female', np.int64(2)): 0.921
+    ('female', np.int64(3)): 0.500
+
+Correlation matrix (6 numeric columns):
+           survived  pclass    age  sibsp  parch   fare
+survived     1.000  -0.336 -0.070 -0.034  0.083  0.255
+pclass      -0.336   1.000 -0.337  0.082  0.017 -0.548
+age         -0.070  -0.337  1.000 -0.233 -0.171  0.094
+sibsp       -0.034   0.082 -0.233  1.000  0.415  0.161
+parch        0.083   0.017 -0.171  0.415  1.000  0.218
+fare         0.255  -0.548  0.094  0.161  0.218  1.000
+Saved chart -> charts/02_correlation_heatmap.png
+
+Top 2 strongest off-diagonal correlations (by |r|):
+    pclass <-> fare: r = -0.548
+    sibsp <-> parch: r = 0.415
+
+================================================================================
+TASK 5: Multivariate data story
+================================================================================
+Saved chart -> charts/03_survival_by_pclass_sex.png
+Saved chart -> charts/04_fare_by_pclass_survived.png
+Saved chart -> charts/05_age_vs_fare_survived.png
+Saved chart -> charts/06_survival_by_family_size.png
+
+Survival rate by family_size:
+ family_size
+0     0.301
+1     0.553
+2     0.578
+3     0.724
+4     0.200
+5     0.136
+6     0.333
+7     0.000
+10    0.000
+Name: survived, dtype: float64
+
+================================================================================
+TASK 6: EDA-stage z-score standardization check (age, fare)
+================================================================================
+Before standardization:
+          age    fare
+mean  29.315  32.097
+std   12.985  49.698
+
+After standardization (z = (x - mean) / std):
+       age  fare
+mean  0.0   0.0
+std   1.0   1.0
+Saved chart -> charts/07_standardization_check.png
+
+Done with Part A (EDA).

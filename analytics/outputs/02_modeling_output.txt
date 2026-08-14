@@ -1,0 +1,143 @@
+
+================================================================================
+Load from titanic.csv (continuation of 01_eda.py's single raw load)
+================================================================================
+Loaded titanic.csv: (891, 15)
+After structural cleaning (drop deck col, drop 2 rows missing embarked): (889, 14)
+
+================================================================================
+TASK 7: Stratified train/test split
+================================================================================
+Overall class balance:
+ survived
+0    0.618
+1    0.382
+Name: proportion, dtype: float64
+
+Stratification is used because survived is imbalanced (~62% did not
+survive vs ~38% did, per Task 1's profiling). A plain random split can
+by chance shift that ratio between train and test, which would both
+distort what the model learns and make the test-set evaluation an
+unreliable estimate of real-world performance. stratify=y guarantees
+both splits keep the same ~62/38 survived ratio as the full dataset.
+
+Train shape: (711, 7), Test shape: (178, 7)
+Train class balance:
+ survived
+0    0.617
+1    0.383
+Name: proportion, dtype: float64
+Test class balance:
+ survived
+0    0.618
+1    0.382
+Name: proportion, dtype: float64
+
+================================================================================
+TASK 8: Preprocessing pipeline (ColumnTransformer, fit on train only)
+================================================================================
+Missing-value handling for modeling (deliberately simpler than Task 2's
+EDA strategy, since it must be fit-on-train-only): numeric columns use
+SimpleImputer(strategy='median') fit on X_train; categorical columns use
+SimpleImputer(strategy='most_frequent') fit on X_train. Categoricals
+(sex, embarked) are one-hot encoded; numerics are standardized with
+StandardScaler. Every imputer/encoder/scaler is fit only on X_train and
+only ever *applied* (transform) to X_test - never refit on it.
+
+================================================================================
+TASK 9: Train Logistic Regression, Decision Tree, Random Forest
+================================================================================
+Trained: Logistic Regression
+Trained: Decision Tree
+Trained: Random Forest
+Saved chart -> charts/08_decision_tree.png
+
+================================================================================
+TASK 10: Evaluation - confusion matrix, accuracy, precision, recall, F1, ROC/AUC
+================================================================================
+
+--- Logistic Regression ---
+Confusion matrix:
+ [[97 13]
+ [21 47]]
+accuracy=0.809 precision=0.783 recall=0.691 f1=0.734 auc=0.861
+
+--- Decision Tree ---
+Confusion matrix:
+ [[100  10]
+ [ 24  44]]
+accuracy=0.809 precision=0.815 recall=0.647 f1=0.721 auc=0.856
+
+--- Random Forest ---
+Confusion matrix:
+ [[95 15]
+ [19 49]]
+accuracy=0.809 precision=0.766 recall=0.721 f1=0.742 auc=0.821
+
+--- Classifier comparison table ---
+                     accuracy  precision  recall     f1    auc
+model                                                         
+Logistic Regression     0.809      0.783   0.691  0.734  0.861
+Decision Tree           0.809      0.815   0.647  0.721  0.856
+Random Forest           0.809      0.766   0.721  0.742  0.821
+Saved chart -> charts/09_roc_curves.png
+
+================================================================================
+TASK 11: Imbalance handling comparison (baseline vs class_weight vs SMOTE)
+================================================================================
+Class balance (train):
+ survived
+0    0.617
+1    0.383
+Name: proportion, dtype: float64
+
+--- Imbalance handling comparison (Random Forest, positive class = survived) ---
+                             precision  recall     f1
+variant                                              
+(a) baseline                     0.766   0.721  0.742
+(b) class_weight=balanced        0.739   0.750  0.745
+(c) SMOTE (train fold only)      0.761   0.750  0.756
+
+================================================================================
+TASK 12: GridSearchCV tuning (Random Forest) + OOB score
+================================================================================
+Best params: {'classifier__max_depth': 5, 'classifier__max_features': 'sqrt', 'classifier__n_estimators': 100}
+Best CV accuracy: 0.820
+OOB score of the refit best estimator: 0.816
+Tuned Random Forest test-set metrics: {'model': 'Random Forest (tuned)', 'accuracy': 0.826, 'precision': 0.849, 'recall': 0.662, 'f1': 0.744, 'auc': 0.837}
+
+================================================================================
+TASK 13: Regression side-task - predicting fare
+================================================================================
+MAE=21.140  RMSE=41.747  R2=0.347  Adjusted R2=0.312  (n=178, p=9)
+Saved chart -> charts/10_regression_residuals.png
+
+================================================================================
+TASK 14: Final comparison + save best pipeline
+================================================================================
+
+--- Classification metrics (all candidates) ---
+                       accuracy  precision  recall     f1    auc
+model                                                           
+Logistic Regression       0.809      0.783   0.691  0.734  0.861
+Decision Tree             0.809      0.815   0.647  0.721  0.856
+Random Forest             0.809      0.766   0.721  0.742  0.821
+Random Forest (tuned)     0.826      0.849   0.662  0.744  0.837
+
+--- Regression metrics ---
+                            MAE    RMSE     R2  Adjusted_R2
+Linear Regression (fare)  21.14  41.747  0.347        0.312
+
+Best classifier by F1: Random Forest (tuned)
+Saved best pipeline -> /Users/sky/Desktop/Module 3/Sai_Project/analytics/models/best_titanic_pipeline.joblib
+Predictions match after reload: True
+Sample raw input:
+      pclass   sex   age  sibsp  parch    fare embarked
+159       3  male  44.0      0      1  16.100        S
+125       3  male   NaN      0      0   7.750        Q
+427       3  male   NaN      0      0   7.750        Q
+421       3  male  29.0      0      0   7.875        S
+564       3  male  24.0      2      0  24.150        S
+Predictions: [0 0 0 0 0]
+
+Done with Part B (modeling).

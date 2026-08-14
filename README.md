@@ -1,4 +1,11 @@
-# Books to Scrape — Data Pipeline
+# Sai Capstone Project
+
+Two independent modules, each with its own module-level README:
+
+- [`/data_pipeline`](data_pipeline/) — web-scraping ETL pipeline (see below)
+- [`/analytics`](analytics/README.md) — Titanic profiling, EDA, and predictive-modeling pipeline
+
+## Books to Scrape — Data Pipeline
 
 Scrapes book listings from [books.toscrape.com](https://books.toscrape.com) (a
 public sandbox site built for scraping practice), cleans and type-converts the

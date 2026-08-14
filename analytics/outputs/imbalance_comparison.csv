@@ -1,0 +1,4 @@
+variant,precision,recall,f1
+(a) baseline,0.766,0.721,0.742
+(b) class_weight=balanced,0.739,0.75,0.745
+(c) SMOTE (train fold only),0.761,0.75,0.756
